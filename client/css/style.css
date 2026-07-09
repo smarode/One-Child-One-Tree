@@ -1,0 +1,296 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green-900: #1b4332;
+  --green-700: #2d6a4f;
+  --green-500: #40916c;
+  --green-100: #d8f3dc;
+  --green-50: #f1faee;
+  --text: #1a1a1a;
+  --text-muted: #5c5c5c;
+  --border: #c8dcc8;
+  --error: #c1121f;
+  --success: #2d6a4f;
+  --radius: 10px;
+  --shadow: 0 4px 24px rgba(27, 67, 50, 0.12);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, var(--green-50) 0%, #e8f5e9 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.page-header {
+  background: var(--green-900);
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.page-header p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 0.25rem;
+}
+
+.container {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1rem 3rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  color: var(--green-900);
+  margin-bottom: 0.25rem;
+}
+
+.card .subtitle {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: 1.75rem;
+}
+
+.form-section {
+  margin-bottom: 1.75rem;
+}
+
+.form-section h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green-700);
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--green-100);
+}
+
+.payment-summary {
+  background: var(--green-100);
+  border: 1px solid var(--green-700);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.payment-summary p {
+  margin: 0;
+}
+
+.payment-summary p + p {
+  margin-top: 0.5rem;
+}
+
+.payment-test-hint {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #1b4332;
+  background: #ecf8f1;
+  border: 1px solid #b7e4c7;
+  border-radius: 6px;
+}
+
+.payment-note {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.form-group label .required {
+  color: var(--error);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.2);
+}
+
+.form-group input.invalid,
+.form-group select.invalid {
+  border-color: var(--error);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 520px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-primary {
+  background: var(--green-700);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--green-900);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.alert {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  display: none;
+}
+
+.alert.show {
+  display: block;
+}
+
+.alert-error {
+  background: #fde8ea;
+  color: var(--error);
+  border: 1px solid #f5c2c7;
+}
+
+.alert-success {
+  background: var(--green-100);
+  color: var(--success);
+  border: 1px solid #95d5b2;
+}
+
+.success-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.success-card .icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+}
+
+.success-card h2 {
+  margin-bottom: 0.5rem;
+}
+
+.success-card p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.success-message {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--green-900);
+}
+
+.success-details {
+  background: var(--green-50);
+  border-radius: 6px;
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.success-details dt {
+  font-weight: 600;
+  color: var(--green-900);
+  margin-top: 0.5rem;
+}
+
+.success-details dt:first-child {
+  margin-top: 0;
+}
+
+.success-details dd {
+  color: var(--text-muted);
+  margin-left: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--green-700);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.loading-hospitals {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}

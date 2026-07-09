@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration QR Code — One Child One Tree</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .qr-page {
+      max-width: 420px;
+      margin: 2rem auto;
+      text-align: center;
+    }
+    .qr-page h2 {
+      color: var(--green-900);
+      margin-bottom: 0.5rem;
+    }
+    .qr-page .subtitle {
+      margin-bottom: 1.5rem;
+    }
+    .qr-image-wrap {
+      background: #fff;
+      border: 2px solid var(--green-700);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .qr-image-wrap img {
+      width: 280px;
+      height: 280px;
+      display: block;
+    }
+    .scan-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--green-900);
+      margin-bottom: 0.5rem;
+    }
+    .help-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .qr-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .qr-actions .btn {
+      width: auto;
+      min-width: 120px;
+    }
+    @media print {
+      .page-header, .qr-actions, .back-link { display: none !important; }
+      .qr-page { margin: 0; max-width: none; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>🌱 One Child One Tree</h1>
+    <p>Child registration QR code</p>
+  </header>
+
+  <main class="container">
+    <div id="alert" class="alert" role="alert"></div>
+    <div id="qr-card" class="card qr-page" style="display:none">
+      <h2>Register Your Child</h2>
+      <p class="subtitle">One QR code for all partner hospitals</p>
+      <div class="qr-image-wrap">
+        <img id="qr-image" src="" alt="Child registration QR code" />
+      </div>
+      <p class="scan-text">Scan with your phone camera</p>
+      <p class="help-text">Parents select their hospital name on the registration form.</p>
+      <div class="qr-actions">
+        <button id="print-btn" class="btn btn-primary">Print QR</button>
+        <a id="reg-link" href="/child-registration.html" class="btn btn-outline">Open Registration</a>
+      </div>
+      <a href="/admin.html" class="back-link">← Back to admin</a>
+    </div>
+  </main>
+
+  <script src="/js/registration-qr.js"></script>
+</body>
+</html>

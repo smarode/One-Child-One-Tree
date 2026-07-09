@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — One Child One Tree</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>🌱 One Child One Tree</h1>
+    <p>Admin Dashboard</p>
+  </header>
+
+  <!-- Login -->
+  <main id="login-section" class="admin-container">
+    <div class="card login-card">
+      <h2>Admin Login</h2>
+      <p class="subtitle">Sign in to manage registrations and data.</p>
+      <div id="login-alert" class="alert" role="alert"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="admin@oct.org" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-btn">Sign In</button>
+      </form>
+      <a href="/" class="back-link">← Back to home</a>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <main id="dashboard-section" class="admin-container hidden">
+    <div class="admin-header-bar">
+      <div>
+        <h2>Dashboard</h2>
+        <p class="admin-user">Signed in as <strong id="admin-name"></strong></p>
+      </div>
+      <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+
+    <div id="dashboard-alert" class="alert" role="alert"></div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="number" id="stat-hospitals">—</div><div class="label">Hospitals</div></div>
+      <div class="stat-card"><div class="number" id="stat-registrations">—</div><div class="label">Registrations</div></div>
+      <div class="stat-card"><div class="number" id="stat-trees">—</div><div class="label">Planted Trees</div></div>
+      <div class="stat-card"><div class="number" id="stat-species">—</div><div class="label">Tree Species</div></div>
+      <div class="stat-card"><div class="number" id="stat-payments">—</div><div class="label">Payments</div></div>
+      <div class="stat-card"><div class="number" id="stat-volunteers">—</div><div class="label">Volunteers</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="hospitals">Hospitals</button>
+      <button class="tab-btn" data-tab="registrations">Registrations</button>
+      <button class="tab-btn" data-tab="trees">Planted Trees</button>
+      <button class="tab-btn" data-tab="tree-species">Tree Species</button>
+      <button class="tab-btn" data-tab="payments">Payments</button>
+      <button class="tab-btn" data-tab="volunteers">Volunteers</button>
+    </div>
+
+    <div class="refresh-bar">
+      <span id="last-updated" class="last-updated"></span>
+      <button id="refresh-btn" class="btn btn-secondary btn-sm">↻ Refresh Now</button>
+    </div>
+
+    <div id="panel-hospitals" class="panel active">
+      <div class="card add-volunteer-card registration-qr-card">
+        <h3>Registration QR Code</h3>
+        <p class="subtitle">Same QR for all hospitals — parents scan and select their hospital on the form.</p>
+        <div class="registration-qr-wrap">
+          <img id="registration-qr-image" src="" alt="Registration QR code" class="registration-qr-preview" />
+          <div class="registration-qr-actions">
+            <a id="registration-qr-print-link" href="/registration-qr.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View &amp; Print</a>
+            <button type="button" id="regenerate-qr-btn" class="btn btn-secondary btn-sm">Regenerate</button>
+          </div>
+        </div>
+      </div>
+      <div class="card add-volunteer-card">
+        <h3>Add Hospital</h3>
+        <form id="add-hospital-form" class="inline-form">
+          <div class="form-group">
+            <label for="hospital_name">Hospital Name <span class="required">*</span></label>
+            <input type="text" id="hospital_name" name="hospital_name" required placeholder="Hospital name" />
+          </div>
+          <div class="form-group">
+            <label for="hospital_address">Address</label>
+            <input type="text" id="hospital_address" name="address" placeholder="Street address" />
+          </div>
+          <div class="form-group">
+            <label for="hospital_city">City</label>
+            <input type="text" id="hospital_city" name="city" placeholder="City" />
+          </div>
+          <div class="form-group">
+            <label for="hospital_state">State</label>
+            <input type="text" id="hospital_state" name="state" placeholder="State" />
+          </div>
+          <div class="form-group">
+            <label for="hospital_phone">Phone</label>
+            <input type="tel" id="hospital_phone" name="phone" maxlength="15" placeholder="Phone number" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Add Hospital</button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>City</th><th>State</th><th>Phone</th><th>Address</th>
+            </tr>
+          </thead>
+          <tbody id="table-hospitals"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="panel-registrations" class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Parent</th><th>Phone</th><th>Tree Species</th><th>City</th><th>Status</th><th>Volunteer</th><th>Photo</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="table-registrations"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="panel-trees" class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Reg ID</th><th>Parent Name</th><th>Species</th><th>Location</th><th>Status</th><th>Planted Date</th><th>Photo</th>
+            </tr>
+          </thead>
+          <tbody id="table-trees"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="panel-tree-species" class="panel">
+      <div class="card add-volunteer-card">
+        <h3>Add Tree Species</h3>
+        <form id="add-tree-species-form" class="inline-form">
+          <div class="form-group">
+            <label for="species_name">Species Name <span class="required">*</span></label>
+            <input type="text" id="species_name" name="species_name" required maxlength="100" placeholder="e.g. Neem" />
+          </div>
+          <div class="form-group">
+            <label for="species_description">Description</label>
+            <input type="text" id="species_description" name="description" placeholder="Optional description" />
+          </div>
+          <div class="form-group">
+            <label for="species_is_active">
+              <input type="checkbox" id="species_is_active" name="is_active" checked />
+              Active (show in registration form)
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Add Tree Species</button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Species Name</th><th>Description</th><th>Active</th>
+            </tr>
+          </thead>
+          <tbody id="table-tree-species"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="panel-payments" class="panel">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Reg ID</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="table-payments"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="panel-volunteers" class="panel">
+      <div class="card add-volunteer-card">
+        <h3>Add Volunteer</h3>
+        <form id="add-volunteer-form" class="inline-form">
+          <div class="form-group">
+            <label for="volunteer_name">Full Name</label>
+            <input type="text" id="volunteer_name" name="full_name" required placeholder="Volunteer name" />
+          </div>
+          <div class="form-group">
+            <label for="volunteer_phone">Phone</label>
+            <input type="tel" id="volunteer_phone" name="phone" maxlength="15" placeholder="Phone number" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Add Volunteer</button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Full Name</th><th>Phone</th><th>Active</th><th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="table-volunteers"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <a href="/" class="back-link">← Back to home</a>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

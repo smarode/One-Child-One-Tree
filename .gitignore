@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+server/.env
+
+# User uploads (keep folder structure)
+client/uploads/trees/*
+!client/uploads/trees/.gitkeep
+client/uploads/qr-codes/*
+!client/uploads/qr-codes/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Runtime / build
+dist/
+build/
+coverage/
+.nyc_output/

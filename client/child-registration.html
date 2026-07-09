@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Child Registration — One Child One Tree</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>🌱 One Child One Tree</h1>
+    <p>Register your child and plant a tree for their future</p>
+  </header>
+
+  <main class="container">
+
+    <div id="alert" class="alert" role="alert"></div>
+
+    <div id="form-card" class="card">
+      <h2>Child Registration Form</h2>
+      <p class="subtitle">Fill in the details below to register your child.</p>
+
+      <form id="registration-form" novalidate>
+
+        <section class="form-section">
+          <h3>Hospital</h3>
+          <div class="form-group">
+            <label for="hospital_id">Hospital <span class="required">*</span></label>
+            <select id="hospital_id" name="hospital_id" required>
+              <option value="">Loading hospitals…</option>
+            </select>
+            <p id="hospital-loading" class="loading-hospitals">Loading hospital list…</p>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>Child Details</h3>
+          <div class="form-group">
+            <label for="date_of_birth">Date of Birth <span class="required">*</span></label>
+            <input type="date" id="date_of_birth" name="date_of_birth" required />
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>Parent / Guardian</h3>
+          <div class="form-group">
+            <label for="parent_name">Parent Name <span class="required">*</span></label>
+            <input type="text" id="parent_name" name="parent_name" maxlength="100" placeholder="Enter parent or guardian name" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" maxlength="15" placeholder="10-digit mobile number" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" maxlength="100" placeholder="Optional" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="city">City <span class="required">*</span></label>
+            <input type="text" id="city" name="city" required placeholder="Enter city" />
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>Tree Selection</h3>
+          <div class="form-group">
+            <label for="selected_tree_species">Tree Species <span class="required">*</span></label>
+            <select id="selected_tree_species" name="selected_tree_species" required>
+              <option value="">Loading tree species…</option>
+            </select>
+            <p id="tree-species-loading" class="loading-hospitals">Loading tree species list…</p>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>Payment</h3>
+          <div class="payment-summary">
+            <p>Registration fee: <strong id="registration-fee">₹500</strong></p>
+            <p class="payment-note">Click Pay to complete registration after successful payment.</p>
+            <p id="payment-test-hint" class="payment-test-hint" hidden></p>
+          </div>
+        </section>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary">Pay</button>
+      </form>
+
+      <a href="/" class="back-link">← Back to home</a>
+    </div>
+
+    <div id="success-card" class="card success-card" style="display:none">
+      <div class="icon">🌳</div>
+      <h2>Congratulations!</h2>
+      <p class="success-message">
+        Your child has been successfully registered<br />
+        under the One Child One Tree initiative.
+      </p>
+      <div id="success-details" class="success-details"></div>
+    </div>
+
+  </main>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/js/child-registration.js"></script>
+</body>
+</html>

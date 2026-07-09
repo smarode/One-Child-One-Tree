@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Child One Tree</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      color: var(--green-900);
+      margin-bottom: 0.75rem;
+    }
+    .hero p {
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-actions .btn {
+      width: auto;
+      min-width: 200px;
+      text-decoration: none;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--green-700);
+      border: 2px solid var(--green-700);
+    }
+    .btn-outline:hover {
+      background: var(--green-100);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>🌱 One Child One Tree</h1>
+    <p>Every child deserves a tree — plant hope for the future</p>
+  </header>
+
+  <main class="container">
+    <div class="card hero">
+      <h2>Welcome</h2>
+      <p>
+        Register your newborn at a partner hospital and choose a tree species
+        to be planted in your child's name.
+      </p>
+      <div class="hero-actions">
+        <a href="/child-registration.html" class="btn btn-primary">Register a Child</a>
+        <a href="/admin.html" class="btn btn-outline">Admin Login</a>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
